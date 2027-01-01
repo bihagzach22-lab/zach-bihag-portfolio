@@ -2,7 +2,7 @@
 
 I’m a full-stack engineer based in Cebu, Philippines. I design mobile interfaces and build web applications from the user interface to the database.
 
-[Resume](public/Resume_Zach.pdf) · [LinkedIn](https://www.linkedin.com/in/zach-bihag-2a0166366/) · [GitHub](https://github.com/bihagzach22-lab) · [Email](mailto:bihagzach22@gmail.com)
+[Live portfolio](https://zach-bihag-portfolio.vercel.app/) · [Resume](public/Resume_Zach.pdf) · [LinkedIn](https://www.linkedin.com/in/zach-bihag-2a0166366/) · [GitHub](https://github.com/bihagzach22-lab) · [Email](mailto:bihagzach22@gmail.com)
 
 ## Projects
 
