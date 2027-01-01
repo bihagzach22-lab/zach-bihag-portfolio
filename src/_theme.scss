@@ -1,0 +1,189 @@
+// Let the open space between header controls pass clicks to the sky.
+header:not(.scrolled) {
+  pointer-events: none;
+  a,
+  button,
+  nav {
+    pointer-events: auto;
+  }
+}
+
+.portfolio button:is(.backdrop, .footer-sky) {
+  padding: 0;
+  scale: none;
+  outline-offset: -5px;
+  canvas {
+    transition: filter 280ms ease;
+  }
+}
+
+.backdrop {
+  width: 41%;
+  height: 100%;
+}
+
+.footer-sky {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 760px) {
+  .hero .backdrop {
+    width: 78%;
+    height: 56vw;
+  }
+}
+
+@media (hover: hover) {
+  button:hover canvas {
+    filter: brightness(1.23);
+  }
+}
+
+html[data-theme='ocean'] {
+  --paper: #fff;
+}
+
+html[data-theme='aurora'] {
+  --paper: #080f20;
+  --panel: #12213a;
+  --line: #2a3c5b;
+  --badge: #205e9e;
+  --footer-accent: #62e6fd;
+  --sky:
+    radial-gradient(ellipse at 20% 10%, #0e544e99, transparent 46%),
+    radial-gradient(ellipse at 80% 92%, #39257caa, transparent 54%), #040b1a;
+
+  body {
+    --ink: #eef5ff;
+    --muted: #b7c6df;
+    --accent: #62e6fd;
+  }
+}
+
+html[data-theme='sunset'] {
+  --paper: #fff6e9;
+  --panel: #43262b;
+  --card: #fffaf2;
+  --line: #e7caba;
+  --badge: #b5411e;
+  --footer-accent: #ffd69a;
+  --sky: linear-gradient(165deg, #552537, #aa402c 48%, #612139);
+  body {
+    --ink: #342022;
+    --muted: #70504b;
+    --accent: #ad390f;
+  }
+  .brand span {
+    color: var(--footer-accent);
+  }
+  nav {
+    background: var(--card);
+  }
+  nav a:is(:hover, :focus-visible) {
+    background: #ffe4cb;
+  }
+  .workspace img {
+    filter: sepia(0.18) saturate(1.15);
+  }
+}
+
+html[data-theme='forest'] {
+  --panel: #12332d;
+  --line: #285147;
+  --badge: #20725c;
+  --footer-accent: #8bf1bd;
+  --sky: linear-gradient(170deg, #173839, #326756 40%, #091e1a);
+  body {
+    --ink: #f0fff4;
+    --muted: #b5d5c6;
+    --accent: #8bf1bd;
+  }
+}
+
+html:is([data-theme='forest'], [data-theme='aurora']) {
+  color-scheme: dark;
+
+  .brand {
+    background: var(--panel);
+    span {
+      color: var(--accent);
+    }
+    &:hover {
+      background: var(--badge);
+    }
+  }
+  .links img {
+    filter: grayscale(1) contrast(8) invert(1);
+  }
+  nav {
+    background: var(--panel);
+    border-color: var(--line);
+  }
+  nav a:is(:hover, :focus-visible) {
+    background: color-mix(in srgb, var(--panel), var(--accent) 12%);
+  }
+  .primary {
+    background: var(--accent);
+    color: var(--paper);
+    box-shadow: 5px 5px var(--badge);
+    &:hover {
+      background: var(--ink);
+    }
+  }
+  .workspace img {
+    filter: brightness(0.82) saturate(0.9);
+  }
+}
+
+html[data-theme]:not([data-theme='ocean']) {
+  ::selection {
+    color: var(--paper);
+    background: var(--accent);
+  }
+  header.scrolled {
+    background: color-mix(in srgb, var(--paper) 94%, transparent);
+  }
+  .backdrop,
+  footer {
+    background: var(--sky);
+  }
+  .footer-sky::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse, #040d1b73, transparent 80%);
+  }
+  .workspace {
+    box-shadow: 0 14px var(--panel);
+    &::before {
+      background: color-mix(in srgb, var(--badge) 32%, transparent);
+    }
+    &::after {
+      background: linear-gradient(
+        90deg,
+        var(--paper),
+        color-mix(in srgb, var(--paper) 88%, transparent) 15%,
+        transparent 45%
+      );
+    }
+  }
+  .scroll-control {
+    background: color-mix(in srgb, var(--panel) 94%, transparent);
+    box-shadow:
+      0 5px 20px #01071755,
+      inset 0 0 0 1px var(--line);
+    .progress {
+      stroke: var(--footer-accent);
+    }
+  }
+  :is(a, button):focus-visible {
+    outline-color: var(--accent);
+  }
+  footer :focus-visible,
+  .backdrop:focus-visible {
+    outline-color: var(--footer-accent);
+  }
+}

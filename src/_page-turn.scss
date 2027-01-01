@@ -1,0 +1,97 @@
+// Every design, including the return to the first one, turns in the same direction.
+@property --crease-x {
+  syntax: '<length-percentage>';
+  inherits: true;
+  initial-value: 100%;
+}
+
+// This explicit background click always turns the page. Ambient motion is separate.
+@media screen {
+  html[data-turn] {
+    --turn-time: 1.2s;
+    --paper-width: clamp(130px, 27vw, 470px);
+
+    // Both layers sample the same position, even if the compositor drops a frame.
+    &::view-transition {
+      animation: page-edge var(--turn-time) cubic-bezier(0.42, 0.08, 0.26, 1) both;
+    }
+
+    // A separate view-transition layer for the back of the sheet and its shadow.
+    &::after {
+      content: '';
+      position: fixed;
+      inset: 0 auto auto 0;
+      width: 1px;
+      height: 1px;
+      pointer-events: none;
+      view-transition-name: curl;
+    }
+
+    &::view-transition-group(root),
+    &::view-transition-old(root),
+    &::view-transition-new(root) {
+      animation: none;
+      mix-blend-mode: normal;
+    }
+
+    &::view-transition-group(curl) {
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      transform-origin: 0 0;
+      animation: none;
+      transform: translateX(var(--crease-x)) skewX(11.31deg);
+    }
+
+    &::view-transition-image-pair(curl) {
+      width: var(--paper-width);
+      height: 100%;
+      left: calc(-0.7 * var(--paper-width));
+      transform-origin: 70% 0;
+      background: linear-gradient(
+        90deg,
+        #8797ae,
+        #c2cfe1 12%,
+        #e4ebf5 35%,
+        #f9fbff 55%,
+        #dce5f2 66%,
+        #95a5bb 69.5%,
+        #ffffff 70%,
+        #01071bb0 70.3%,
+        #01071b47 81%,
+        #01071b00 100%
+      );
+      animation: curl var(--turn-time) ease-in-out both;
+    }
+  }
+
+  html[data-turn]::view-transition-old(root) {
+    z-index: 1;
+    clip-path: polygon(0 0, var(--crease-x) 0, calc(var(--crease-x) + 20vh) 100%, 0 100%);
+  }
+
+  // The diagonal crease is 20vh further right at the foot of the page.
+  @keyframes page-edge {
+    from {
+      --crease-x: 100%;
+    }
+    to {
+      --crease-x: -20vh;
+    }
+  }
+
+  @keyframes curl {
+    from {
+      transform: scaleX(0);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 70% 100%, 65% 70%, 48% 38%);
+    }
+    43% {
+      transform: scaleX(1);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 53% 100%, 30% 70%, 12% 38%);
+    }
+    to {
+      transform: scaleX(0);
+      clip-path: polygon(63% 0, 100% 0, 100% 100%, 0 100%, 10% 70%, 31% 38%);
+    }
+  }
+}

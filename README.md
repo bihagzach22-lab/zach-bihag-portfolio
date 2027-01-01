@@ -1,59 +1,53 @@
-# PortfolioZach
+# Zach Leander Bihag
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.2.
+I’m a full-stack engineer based in Cebu, Philippines. I design mobile interfaces and build web applications from the user interface to the database.
 
-## Development server
+[Resume](public/Resume_Zach.pdf) · [LinkedIn](https://www.linkedin.com/in/zach-bihag-2a0166366/) · [GitHub](https://github.com/bihagzach22-lab) · [Email](mailto:bihagzach22@gmail.com)
 
-To start a local development server, run:
+## Projects
 
-```bash
-ng serve
+- [Mercy’s Boarding House](https://mb-house.vercel.app/) helps prospective tenants explore the property in Mandaue City, view photos, and find contact details.
+- [NoteFlow](https://note-flow-tau-one.vercel.app/) is a simple app for writing and organizing personal notes.
+
+## Explore the portfolio
+
+Click or tap the animated background to turn the page. The scenery cycles from **Enchanted Forest** to **Aurora**, **Sunset**, and **Ocean**, then returns to the forest. Each scene has its own portrait and color palette.
+
+The site uses Angular 22, TypeScript, and SCSS. Canvas 2D draws the moving scenery, and the View Transitions API powers the page turn where supported.
+
+## Run locally
+
+Open the project folder in VS Code and start a PowerShell terminal. With [fnm](https://github.com/Schniz/fnm) installed, run these commands from the folder containing `package.json`.
+
+```powershell
+fnm env --shell powershell | Out-String | Invoke-Expression
+fnm install 24.24.0
+fnm use
+npm.cmd ci
+npm.cmd start
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Open [localhost:4200](http://localhost:4200/). In a new terminal, repeat the `fnm env` and `fnm use` commands before starting the server. The Node.js version is pinned in [`.node-version`](.node-version).
 
-## Code scaffolding
+## Test and build
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Run the Vitest suite once, then build the production site.
 
-```bash
-ng generate component component-name
+```powershell
+npm.cmd test -- --watch=false
+npm.cmd run build
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Angular writes the static site to `dist/portfolio-zach/browser/`.
 
-```bash
-ng generate --help
-```
+## Where to make changes
 
-## Building
+| What to update | Files |
+| --- | --- |
+| Portfolio content, links, and navigation | [app.ts](src/app/app.ts) and [app.html](src/app/app.html) |
+| Scene order and portraits | [designs.ts](src/app/designs.ts) and the initial theme in [index.html](src/index.html) |
+| Animated backgrounds | [landscapes.ts](src/app/landscapes.ts) and [waves.ts](src/app/waves.ts) |
+| Layout, colors, and page turns | [app.scss](src/app/app.scss) and the SCSS files in [src](src/) |
+| Resume, project previews, and portraits | [public](public/) |
 
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+The portfolio uses Plus Jakarta Sans and [Devicon icons](public/devicon/LICENSE).

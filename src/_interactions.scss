@@ -1,0 +1,133 @@
+.scroll-control {
+  position: fixed;
+  z-index: 3;
+  right: clamp(14px, 2vw, 36px);
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #34477ecf, #0b1736dd);
+  backdrop-filter: blur(14px);
+  box-shadow:
+    0 6px 22px #0d1e513d,
+    inset 0 1px 1px #ffffff45;
+  color: white;
+
+  svg {
+    display: block;
+    width: 100%;
+  }
+  circle {
+    stroke-width: 2px;
+  }
+  .track {
+    stroke: #ffffff40;
+  }
+  .progress {
+    stroke: #7edcff;
+    transform: rotate(-90deg);
+    transform-origin: center;
+  }
+  path {
+    transform-origin: center;
+  }
+  &.up path {
+    transform: rotate(180deg);
+  }
+  &:hover {
+    box-shadow:
+      0 6px 26px #416cff73,
+      inset 0 0 12px #81d8ff50;
+  }
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #548aff;
+  outline-offset: 4px;
+}
+
+@media (max-width: 760px) {
+  .scroll-control {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+.portfolio {
+  a,
+  button {
+    transition:
+      color 0.2s,
+      background-color 0.2s,
+      border-color 0.2s,
+      box-shadow 0.25s,
+      translate 0.23s,
+      scale 0.2s;
+  }
+
+  .scroll-control path {
+    transition: transform 0.44s cubic-bezier(0.2, 0.8, 0.3, 1.15);
+  }
+
+  .scroll-control .progress {
+    transition: stroke-dashoffset 90ms linear;
+  }
+
+  .projects img,
+  .projects span {
+    transition: transform 0.48s cubic-bezier(0.22, 0.68, 0.28, 1);
+  }
+
+  @media (hover: hover) {
+    .actions a:hover,
+    .scroll-control:hover,
+    .brand:hover {
+      translate: 0 -3px;
+    }
+
+    .links a:hover,
+    footer a:has(img):hover {
+      scale: 1.1;
+    }
+    nav a:hover {
+      translate: 2px 0;
+    }
+    .projects a:hover {
+      translate: 0 -5px;
+      box-shadow: 0 15px 34px #152b581c;
+      img {
+        transform: scale(1.04);
+      }
+      span {
+        transform: translate(2px, -2px);
+      }
+    }
+  }
+
+  a:active,
+  button:active {
+    scale: 0.96;
+    transition-duration: 0.08s;
+  }
+
+  @supports (animation-timeline: view()) {
+    main section:not(.hero) {
+      animation: appear linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 23%;
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  }
+}

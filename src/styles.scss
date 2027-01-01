@@ -1,1 +1,119 @@
-/* You can add global styles to this file, and also import other style files */
+@use 'hero';
+@use 'interactions';
+@use 'theme';
+@use 'page-turn';
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2')
+    format('woff2');
+}
+
+:root {
+  // Angular inlines this rule before loading the remaining theme styles.
+  --paper: #081e1a;
+  background: var(--paper);
+}
+
+body {
+  background: var(--paper);
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+  --ink: #101f3e;
+  --accent: #204fdb;
+  --muted: #505867;
+  --gutter: max(6%, (100% - 1340px) / 2);
+  color: var(--ink);
+}
+
+button {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+p {
+  margin: 0;
+  font-size: 18px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.name-line {
+  display: block;
+  white-space: pre;
+}
+
+.name-line:last-child span:last-child {
+  color: var(--accent);
+}
+
+.portfolio {
+  .hero {
+    --typing-delay: 180ms;
+    --letter-time: 110ms;
+  }
+
+  .name-line span {
+    position: relative;
+    animation: type-letter var(--letter-time) steps(1, start) backwards;
+    animation-delay: calc(var(--typing-delay) + var(--step) * var(--letter-time));
+  }
+
+  .name-line span::after {
+    content: '';
+    position: absolute;
+    left: 100%;
+    top: 12%;
+    height: 76%;
+    border-right: 0.035em solid var(--accent);
+    opacity: 0;
+    animation: cursor var(--letter-time) steps(1);
+    animation-delay: inherit;
+  }
+
+  .name-line:last-child span:last-child::after {
+    content: none;
+  }
+
+  @keyframes type-letter {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes cursor {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+}
