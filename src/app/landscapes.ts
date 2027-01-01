@@ -3,14 +3,8 @@ type Paint = CanvasRenderingContext2D;
 export function drawSunset(ctx: Paint, w: number, h: number, time: number, aspect: number) {
   ctx.save();
   const wide = w > h;
-  // On phones the workspace photo leaves just the lower strip of the sky exposed.
-  const lowerSky = !wide && window.innerWidth <= 760;
-  const horizon = wide ? 0.225 : lowerSky ? 0.875 : 0.12;
-  const radius = wide
-    ? Math.min(0.105, aspect * 0.066)
-    : lowerSky
-      ? 0.05
-      : Math.min(0.056, aspect * 0.08);
+  const horizon = wide ? 0.225 : 0.12;
+  const radius = wide ? Math.min(0.105, aspect * 0.066) : Math.min(0.056, aspect * 0.08);
   const light = 0.5 + 0.5 * Math.sin(time * 1.6);
   ctx.save();
   ctx.translate(w * 0.18, h * horizon);
@@ -50,12 +44,10 @@ export function drawSunset(ctx: Paint, w: number, h: number, time: number, aspec
   const colors = ['#ff9f52', '#fc673a', '#a43939', '#ff8047', '#cf4338', '#752537'];
   const bands = wide
     ? [0.42, 0.5, 0.6, 0.72, 0.85, 0.96]
-    : lowerSky
-      ? [0.904, 0.92, 0.94, 0.953, 0.972, 0.986]
-      : [0.175, 0.2, 0.23, 0.81, 0.87, 0.94];
+    : [0.175, 0.2, 0.23, 0.81, 0.87, 0.94];
   bands.forEach((base, i) => {
     const t = time * (0.55 + i * 0.1) + i * 1.6;
-    const depth = wide ? 0.12 : lowerSky ? 0.018 : 0.035;
+    const depth = wide ? 0.12 : 0.035;
     const level = (u: number) =>
       h * (base + depth * (Math.sin(5 * u + t) + 0.42 * Math.sin(9 * u - t * 0.8)));
     const gradient = ctx.createLinearGradient(0, h * (base - depth), 0, h * (base + depth * 3));

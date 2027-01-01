@@ -120,7 +120,7 @@ describe('App', () => {
     }
   });
 
-  it('glides in both directions and updates the arrow and progress ring', () => {
+  it('glides in both directions and updates the arrow, progress ring and URL', () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
     const button = fixture.nativeElement.querySelector('.scroll-control') as HTMLButtonElement;
@@ -128,15 +128,19 @@ describe('App', () => {
     const height = vi.spyOn(document.documentElement, 'scrollHeight', 'get').mockReturnValue(2400);
     const position = vi.spyOn(window, 'scrollY', 'get').mockReturnValue(0);
     const bottom = 2400 - window.innerHeight;
+    const originalUrl = location.href;
     vi.useFakeTimers();
     try {
+      history.replaceState(null, '', '#work');
       button.click();
       vi.advanceTimersByTime(240);
+      expect(location.hash).toBe('#work');
       const halfway = scroll.mock.lastCall?.[0] as ScrollToOptions;
       expect(halfway.top).toBeGreaterThan(0);
       expect(halfway.top).toBeLessThan(bottom);
       vi.advanceTimersByTime(1000);
       expect(scroll).toHaveBeenLastCalledWith({ top: bottom, behavior: 'instant' });
+      expect(location.hash).toBe('#contact');
       const ring = button.querySelector('.progress')!;
       position.mockReturnValue((2400 - window.innerHeight) / 2);
       window.dispatchEvent(new Event('scroll'));
@@ -155,6 +159,7 @@ describe('App', () => {
       expect(returning.top).toBeLessThan(bottom);
       vi.advanceTimersByTime(1000);
       expect(scroll).toHaveBeenLastCalledWith({ top: 0, behavior: 'instant' });
+      expect(location.hash).toBe('#home');
       position.mockReturnValue(0);
       window.dispatchEvent(new Event('scroll'));
       fixture.detectChanges();
@@ -162,6 +167,7 @@ describe('App', () => {
       expect(button.classList.contains('up')).toBe(false);
       expect(ring.getAttribute('stroke-dashoffset')).toBe('100');
     } finally {
+      history.replaceState(null, '', originalUrl);
       vi.useRealTimers();
       position.mockRestore();
       height.mockRestore();
@@ -175,6 +181,7 @@ describe('App', () => {
     const button = fixture.nativeElement.querySelector('.scroll-control') as HTMLButtonElement;
     const scroll = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
     const height = vi.spyOn(document.documentElement, 'scrollHeight', 'get').mockReturnValue(3000);
+    const originalUrl = location.href;
     const position = vi.spyOn(window, 'scrollY', 'get').mockReturnValue(0);
     vi.useFakeTimers();
     try {
@@ -195,7 +202,9 @@ describe('App', () => {
       scroll.mockClear();
       vi.advanceTimersByTime(1000);
       expect(scroll).not.toHaveBeenCalled();
+      expect(location.hash).toBe('#contact');
     } finally {
+      history.replaceState(null, '', originalUrl);
       vi.useRealTimers();
       vi.unstubAllGlobals();
       position.mockRestore();

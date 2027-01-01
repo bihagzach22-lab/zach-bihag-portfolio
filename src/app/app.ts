@@ -191,7 +191,13 @@ export class App {
         this.scrollFrame = requestAnimationFrame(advance);
       } else {
         this.scrollFrame = undefined;
-        section?.focus({ preventScroll: true });
+        if (section) {
+          section.focus({ preventScroll: true });
+        } else {
+          // Only update a completed jump. A touch or wheel event can interrupt it.
+          const hash = target === 'top' ? '#home' : '#contact';
+          if (location.hash !== hash) history.replaceState(history.state, '', hash);
+        }
       }
     };
     this.scrollFrame = requestAnimationFrame(advance);

@@ -1,8 +1,9 @@
 .scroll-control {
-  position: fixed;
+  // The fixed header anchors the control, even with backdrop-filter applied.
+  position: absolute;
   z-index: 3;
-  right: clamp(14px, 2vw, 36px);
-  bottom: calc(24px + env(safe-area-inset-bottom));
+  right: clamp(8px, 3% - 28px, 36px);
+  top: calc(100dvh - 80px - env(safe-area-inset-bottom));
   width: 56px;
   height: 56px;
   padding: 0;
@@ -48,10 +49,13 @@ button:focus-visible {
   outline-offset: 4px;
 }
 
-@media (max-width: 760px) {
+// Dock in the header when the side margin cannot fit a floating button.
+@media (max-width: 1199px) {
   .scroll-control {
-    width: 48px;
-    height: 48px;
+    position: static;
+    width: 44px;
+    height: 44px;
+    margin-right: 6px;
   }
 }
 

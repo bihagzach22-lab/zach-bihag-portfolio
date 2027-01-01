@@ -166,6 +166,8 @@ footer {
 .backdrop {
   position: absolute;
   inset: 0 0 0 59%;
+  width: 41%;
+  height: 100%;
   z-index: -2;
 }
 
@@ -367,8 +369,11 @@ canvas[aria-hidden] {
   }
   .hero {
     min-height: 0;
-    padding: 108px var(--gutter) 60px;
-    gap: 60px;
+    padding: 92px 0 0;
+    gap: 36px;
+  }
+  .intro {
+    margin-inline: var(--gutter);
   }
   .hero h1 {
     font-size: 13.3vw;
@@ -382,14 +387,20 @@ canvas[aria-hidden] {
   }
   .hero .actions {
     font-size: 14px;
+    gap: clamp(12px, 4vw, 24px);
   }
+  // Share the second row so the sky frames the photo on every side.
   .backdrop {
-    inset: auto 0 0 22%;
-    height: 56vw;
+    position: relative;
+    inset: auto;
+    grid-area: 2 / 1;
+    width: 100%;
+    height: clamp(272px, 78vw, 460px);
   }
   .scene-hint {
-    bottom: 7px;
-    left: clamp(6px, 2.5vw, 16px);
+    bottom: 12px;
+    left: 50%;
+    translate: -50%;
     padding: 6px clamp(6px, 2vw, 10px);
     gap: 5px;
     font-size: clamp(11px, 3.2vw, 13px);
@@ -402,11 +413,12 @@ canvas[aria-hidden] {
     top: auto;
     right: auto;
     transform: none;
-    width: 96%;
+    width: min(72%, 414px);
     height: auto;
     aspect-ratio: 1.6;
-    justify-self: end;
-    grid-row: 2;
+    justify-self: center;
+    grid-area: 2 / 1;
+    margin-bottom: 12px;
     box-shadow: 0 10px var(--ink);
   }
   .workspace::before {

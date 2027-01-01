@@ -17,23 +17,11 @@ header:not(.scrolled) {
   }
 }
 
-.backdrop {
-  width: 41%;
-  height: 100%;
-}
-
 .footer-sky {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-}
-
-@media (max-width: 760px) {
-  .hero .backdrop {
-    width: 78%;
-    height: 56vw;
-  }
 }
 
 @media (hover: hover) {
