@@ -62,10 +62,9 @@ h3 {
   }
 }
 
-.portrait {
+app-portrait {
+  width: 100%;
   aspect-ratio: 1000 / 867;
-  object-fit: contain;
-  object-position: bottom;
   border-bottom: 5px solid var(--panel, var(--ink));
 }
 
@@ -215,7 +214,7 @@ footer {
   #about {
     gap: 36px;
   }
-  .portrait {
+  app-portrait {
     width: min(80%, 370px);
     justify-self: center;
   }

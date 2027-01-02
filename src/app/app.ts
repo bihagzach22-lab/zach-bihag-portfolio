@@ -7,15 +7,17 @@ import {
   effect,
   ElementRef,
   inject,
+  isDevMode,
   signal,
   viewChild,
 } from '@angular/core';
 import { designs } from './designs';
+import { Portrait } from './portrait';
 import { Waves } from './waves';
 
 @Component({
   selector: 'app-root',
-  imports: [Waves],
+  imports: [Waves, Portrait],
   host: {
     '(window:scroll)': 'updateDirection()',
     '(window:resize)': 'updateDirection()',
@@ -30,7 +32,16 @@ import { Waves } from './waves';
 })
 export class App {
   private readonly changes = inject(ChangeDetectorRef);
-  private readonly page = signal(0);
+  // The optional local shortcut selects a scene. Motion is the same for every entry point.
+  private readonly previewScene = isDevMode()
+    ? new URLSearchParams(location.search).get('playPortrait')
+    : null;
+  private readonly page = signal(
+    Math.max(
+      0,
+      designs.findIndex((scene) => scene.id === this.previewScene),
+    ),
+  );
   protected readonly design = computed(() => designs[this.page()]);
   private readonly nextPage = computed(() => (this.page() + 1) % designs.length);
   protected readonly designAction = computed(
@@ -65,7 +76,12 @@ export class App {
 
   constructor() {
     inject(DestroyRef).onDestroy(() => this.cancelScroll());
-    afterNextRender(() => this.updateDirection());
+    const preview = this.page() > 0;
+    if (preview) document.documentElement.dataset['theme'] = this.design().id;
+    afterNextRender(() => {
+      if (preview) document.getElementById('about')?.scrollIntoView();
+      this.updateDirection();
+    });
 
     // Count only time the visitor can read the hint, including on short screens.
     effect((onCleanup) => {

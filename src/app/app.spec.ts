@@ -35,9 +35,9 @@ describe('App', () => {
     expect(sky.querySelector('.scene-hint')).not.toBeNull();
     try {
       for (const [id, name, file] of [
-        ['aurora', 'Aurora', 'zach-aurora.png'],
-        ['sunset', 'Sunset', 'zach-sunset.png'],
-        ['ocean', 'Ocean', 'zach-ocean.png'],
+        ['aurora', 'Aurora', 'avatar-aurora.webp'],
+        ['sunset', 'Sunset', 'avatar-sunset.webp'],
+        ['ocean', 'Ocean', 'avatar-ocean.webp'],
         ['forest', 'Enchanted Forest', 'zach-forest.png'],
       ]) {
         expect(sky.getAttribute('aria-label')).toBe('Turn the page to ' + name);
@@ -46,6 +46,7 @@ describe('App', () => {
         expect(sky.querySelector('.scene-hint')).toBeNull();
         expect(root.dataset['theme']).toBe(id);
         expect(portrait.getAttribute('src')).toBe(file);
+        expect(!!page.querySelector('app-portrait canvas')).toBe(id !== 'forest');
       }
     } finally {
       delete root.dataset['theme'];
